@@ -1,0 +1,24 @@
+# 核心框架
+langgraph>=0.2.0
+langchain-core>=0.3.0
+langgraph-checkpoint-sqlite>=2.0  # 图检查点持久化（HITL interrupt/resume 状态存 SQLite）
+langsmith>=0.10                  # LangSmith 追踪（.env 配 LANGSMITH_* 开启；本地 JSONL 日志见 src/servicebot/observability.py）
+
+# 模型接入（按需启用）
+langchain-openai>=0.2.0   # OpenAI 兼容 API：智谱 GLM / DeepSeek / OpenAI 等
+langchain-ollama>=0.2.0   # 本地 Ollama
+
+# 工具
+pydantic>=2.0             # 结构化输出 / 数据校验
+python-dotenv>=1.0.0      # 读取 .env 配置
+
+# RAG 检索
+jieba>=0.42               # 中文分词（自带词典，TF-IDF 兜底方案用）
+numpy>=1.24               # TF-IDF 向量与余弦相似度
+chromadb>=1.0             # 向量数据库（本地持久化，语义检索；不装则自动走 TF-IDF）
+
+# Web UI（可选）
+streamlit>=1.30           # 聊天界面 + 工单面板
+
+# 开发（可选；核心包依赖见 pyproject.toml）
+pytest>=8.0               # 测试：pytest 一键运行 tests/

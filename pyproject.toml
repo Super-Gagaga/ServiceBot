@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "servicebot"
+version = "0.1.0"
+description = "智能客服工单处理 Agent（LangGraph：意图分类 / 实体提取 / RAG / HITL / 评测）"
+requires-python = ">=3.10"
+dependencies = [
+    "langgraph>=0.2.0",
+    "langgraph-checkpoint-sqlite>=2.0",
+    "langchain-core>=0.3.0",
+    "langsmith>=0.10",
+    "langchain-openai>=0.2.0",
+    "langchain-ollama>=0.2.0",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0.0",
+    "jieba>=0.42",
+    "numpy>=1.24",
+    "streamlit>=1.30",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+# 语义检索可选组：不装 chromadb 时 RAG 自动走 TF-IDF 兜底（pip install -e ".[rag]"）
+rag = ["chromadb>=1.0"]
+
+# src layout：只打包 src/ 下的 servicebot 包；
+# interfaces/ 与 evaluation/ 是仓库内入口，用 python -m 运行，不随包发布。
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

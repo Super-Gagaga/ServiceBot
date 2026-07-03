@@ -1,0 +1,27 @@
+# 环境变量（含 API Key，切勿提交）
+.env
+
+# 数据库与运行时产物
+var/
+*.db
+*.sqlite
+*.sqlite3
+
+# 打包产物
+*.egg-info/
+build/
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+.claude/
+.agents/
+.zcode/
