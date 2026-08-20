@@ -127,7 +127,7 @@ langchain/langgraph 自动埋点——graph → 节点 → LLM 调用（含结�
 
 > 初版 25 条"常规样例"曾拿到 100% / 96% / F1=1.00；扩充到 60 条后刻意加入了
 > 规则边界与鲁棒性样例，指标回落是**预期行为**——集子变难了，才能继续暴露问题。
-> 当前暴露的典型短板（面试可深讲）：
+> 当前暴露的典型短板：
 > ①「隐私/数据/超范围」类问题该转人工但模型摇摆（规则 2/3 触发依赖提示词理解）；
 > ②无赔偿关键词的资金/安全类升级（重复扣款、假货指控）严重度易判低一档
 > ——但**转人工兜底仍然正确触发**，高风险未被漏接；
@@ -147,7 +147,7 @@ langchain/langgraph 自动埋点——graph → 节点 → LLM 调用（含结�
 
 CLI 斜杠命令：`/list` `/ticket <单号>` `/close <单号>` `/switch ollama|openai` `/reset` `/quit`
 
-## 🧠 关键技术点（面试可深讲）
+## 🧠 关键技术点
 
 1. **结构化输出的工程权衡**：`with_structured_output()` 的 `json_schema`/`function_calling`/`json_mode` 在 thinking 模型上分别被拒，最终改用「prompt 注入 schema + 手动解析 JSON + pydantic 校验 + 重试」的鲁棒方案，兼容所有模型。
 2. **原生 HITL**：用 `interrupt()` 暂停、`SqliteSaver` 持久化检查点（var/checkpoints.db）、`Command(resume=...)` 恢复；并解决「resume 时节点重跑导致状态机重复写入」的幂等问题。
